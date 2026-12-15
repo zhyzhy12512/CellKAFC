@@ -9,47 +9,55 @@
   },
   {
     "file": "README.md",
-    "sha256": "5faf287581937f08afd41efdd9c07e46a75c45baf719546b31077e79980c36a2"
+    "sha256": "9f780a7520a0a9876f9d4999ec4a6eeec9c377c3b6ef85ed63609ea0960d6010"
   },
   {
     "file": "cellkafc/__init__.py",
-    "sha256": "d16bdcc48c436bcdb7a882eb062cee0aea4f1669fb498a2b52a7ae3ff9481ea8"
+    "sha256": "e1b49ff7852cf7adccf640700473d1d7a3ebcbbdd9c9988fb89adaf0303a8244"
+  },
+  {
+    "file": "cellkafc/com_cli.py",
+    "sha256": "5a3ac2da9e37bcd5be2d4776fc6c451a4bcb224bf82b7b90ae0f4eb6638e82be"
+  },
+  {
+    "file": "cellkafc/com_runtime.py",
+    "sha256": "191efb1f9286be05123df5abc8a3beed7bf5ec53422f0fa6ed91fdd0cd8fdb95"
   },
   {
     "file": "cellkafc/config.py",
-    "sha256": "918d45cb03f4e04344906c6659776b6054abc37a623a2de02fbc45feec52ed60"
+    "sha256": "e6521e645379f95fb58fa64726f5e726dc3f1340456e09b5d667396e64bee068"
   },
   {
     "file": "cellkafc/control_transport.py",
-    "sha256": "a56b956c2f1625100866d80f26b2c28368bb58886665cea6bb47f54b882a6612"
+    "sha256": "79c640aff44fe2d19bb5c5596fac782cad314afb8732db14c2043fc751570f8e"
   },
   {
     "file": "cellkafc/decomposition.py",
-    "sha256": "607d5bb33a633b3b013c2c120a0a036be81c984f4218c70772e40892ac16cb5c"
+    "sha256": "348db6d90e05795e36dfc5066d0142cdd7ea2f894e3decbd562c8e9dfc736f8b"
   },
   {
     "file": "cellkafc/drug_priors.py",
-    "sha256": "8caaf1e54c6a910e8fccab5e27e5bcfc0ee030c4a463a264d3b2095fb1eafe9a"
+    "sha256": "a980c914dfee3d49303b22baf8785631ec68e2c7825473b43f46ee6b9d96b3b5"
   },
   {
     "file": "cellkafc/gene_model.py",
-    "sha256": "caa72abbeb7311f2b46ee719104c8d7fa999dd9ba0de6249fc2f4fc4d7c29fe2"
+    "sha256": "fb14a99c5996419f45cbe38406bd0e82786ec6c8d0af27f11814e68d6d5ed8ba"
   },
   {
     "file": "cellkafc/gene_priors.py",
-    "sha256": "6ff6c9ee5807fc4c7fa20e4d24133e3fb7618edcd021369d807712831b18f46f"
+    "sha256": "5f01c0725e8a24d4c0fbe14453377fae5c4201c90950d645b4c63bd067217c2d"
   },
   {
     "file": "cellkafc/losses.py",
-    "sha256": "174bfb73733cd733423d27c4072f231db2ef712e586859620a3eb4764fdbef36"
+    "sha256": "42fcffdac6dcf1333e9aa7457f2cff5705242203c238e6634860c2c8f0fd87aa"
   },
   {
     "file": "cellkafc/model.py",
-    "sha256": "fb51914b0710e8199f9dbfc60b9b2d3ece3947f523c22982fb06837b3c9748d5"
+    "sha256": "5dda9f168de9793c543778554c267f159ec002095e44e1e1e5ed575300ade997"
   },
   {
     "file": "cellkafc/pair.py",
-    "sha256": "308e51d947c0a2f42e625a58d4128187706cb88f168957f4183f2822b5da6d37"
+    "sha256": "e36eacc073e1226bb1790060a5d781af63073fbb0b8840357dc59d75e7a7b633"
   },
   {
     "file": "cellkafc/pair_training.py",
@@ -57,27 +65,39 @@
   },
   {
     "file": "cellkafc/pretrained.py",
-    "sha256": "30fe5f012f79017ac592a757b9c5fc94462b0cac8c19e118c2ae6c73cbd6cc84"
+    "sha256": "afbef5c50d3885ad7fc4049d958d8358d3c2e936f80d11e5ab9a02c9d6258d6c"
   },
   {
     "file": "cellkafc/residual_mean.py",
-    "sha256": "c1921b08a7919b85026f4140d006b9a2eff433afb2669a47b867cb652ddebf36"
+    "sha256": "bb03a12467c91eef842b19ee42b5727064b113087c5f4a2b3316a220b3325b9a"
   },
   {
     "file": "configs/com.json",
-    "sha256": "a08e9d3f03e12f76f27540f491e81b60e9142e4e1d3a614d295eabf71747b59b"
+    "sha256": "ab3e32acfab54d47e362e5f030b71ec0c2f36fe0d7c8310ce7bca6660127863d"
   },
   {
     "file": "configs/norman_additive.json",
-    "sha256": "48d61a8739805fe536c602c93b1a3efb66d82c26736ab3136b6d6be9ea32a716"
+    "sha256": "a56c1905f6d27ac157da0718fc6f69f53ff75df7661d990bd23b49cfd04331d0"
   },
   {
     "file": "configs/norman_holdout.json",
-    "sha256": "c6d0aff918a991d694149a393a82904b52fc7b05b8f5a1aa89abecacbc2b7c13"
+    "sha256": "ddc5c37ce5c0402ce7438c30633ee8a18e1e79e727e9858d91f276c8541e498d"
   },
   {
     "file": "configs/rpe1.json",
-    "sha256": "029fca02cf315cdb9f17bb67c2b24b3541f4625e84743a1d04e96a2722192276"
+    "sha256": "023f6916359b1adfe5ad48e26f26840d79cdb6a1a31d1bb8c50a12a4afa22bf4"
+  },
+  {
+    "file": "cp_cfm/__init__.py",
+    "sha256": "c2dbdd423f76b45250b3cea3748d164dd7b19a38bd77cd73c245e19e5089bfab"
+  },
+  {
+    "file": "cp_cfm/config.py",
+    "sha256": "bcae0816264254d99a2f936a2caa82c5c790f039791ecdf954bf4f252388e2c7"
+  },
+  {
+    "file": "cp_cfm/decomposition.py",
+    "sha256": "079c99b0d00b3003d22f0b770772efaeb70b6c706879f06e99a2820df8baeece"
   },
   {
     "file": "figures/CellKAFC_model_overview.pdf",
@@ -89,6 +109,6 @@
   },
   {
     "file": "requirements.txt",
-    "sha256": "f7c31388c1ac6f49b38b6e8ed3c7307c02c1e6ee5e0649cf0e2dbee5118c813a"
+    "sha256": "fbbfd1d029c9296367c7fc2bd1c5b5060cc0da101c48d46924439346fc312d15"
   }
 ]

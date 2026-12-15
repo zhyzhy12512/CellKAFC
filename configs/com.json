@@ -26,7 +26,6 @@
     ],
     "bird_gate_initial": 0.15,
     "bird_gate_maximum": 0.3,
-    "pair_profile": "p11",
     "flow_hidden_dim": 512,
     "flow_depth": 6,
     "condition_dim": 256,
