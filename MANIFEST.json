@@ -1,0 +1,82 @@
+[
+  {
+    "file": "cellkafc/__init__.py",
+    "sha256": "d16bdcc48c436bcdb7a882eb062cee0aea4f1669fb498a2b52a7ae3ff9481ea8"
+  },
+  {
+    "file": "cellkafc/config.py",
+    "sha256": "918d45cb03f4e04344906c6659776b6054abc37a623a2de02fbc45feec52ed60"
+  },
+  {
+    "file": "cellkafc/control_transport.py",
+    "sha256": "a56b956c2f1625100866d80f26b2c28368bb58886665cea6bb47f54b882a6612"
+  },
+  {
+    "file": "cellkafc/decomposition.py",
+    "sha256": "607d5bb33a633b3b013c2c120a0a036be81c984f4218c70772e40892ac16cb5c"
+  },
+  {
+    "file": "cellkafc/drug_priors.py",
+    "sha256": "8caaf1e54c6a910e8fccab5e27e5bcfc0ee030c4a463a264d3b2095fb1eafe9a"
+  },
+  {
+    "file": "cellkafc/gene_model.py",
+    "sha256": "caa72abbeb7311f2b46ee719104c8d7fa999dd9ba0de6249fc2f4fc4d7c29fe2"
+  },
+  {
+    "file": "cellkafc/gene_priors.py",
+    "sha256": "6ff6c9ee5807fc4c7fa20e4d24133e3fb7618edcd021369d807712831b18f46f"
+  },
+  {
+    "file": "cellkafc/losses.py",
+    "sha256": "174bfb73733cd733423d27c4072f231db2ef712e586859620a3eb4764fdbef36"
+  },
+  {
+    "file": "cellkafc/model.py",
+    "sha256": "fb51914b0710e8199f9dbfc60b9b2d3ece3947f523c22982fb06837b3c9748d5"
+  },
+  {
+    "file": "cellkafc/pair.py",
+    "sha256": "308e51d947c0a2f42e625a58d4128187706cb88f168957f4183f2822b5da6d37"
+  },
+  {
+    "file": "cellkafc/pair_training.py",
+    "sha256": "bdd4826935b175fc1558bc568802c2ee7e0e2aa38231dea9bdf39f6cefe45278"
+  },
+  {
+    "file": "cellkafc/pretrained.py",
+    "sha256": "30fe5f012f79017ac592a757b9c5fc94462b0cac8c19e118c2ae6c73cbd6cc84"
+  },
+  {
+    "file": "cellkafc/residual_mean.py",
+    "sha256": "c1921b08a7919b85026f4140d006b9a2eff433afb2669a47b867cb652ddebf36"
+  },
+  {
+    "file": "configs/com.json",
+    "sha256": "a08e9d3f03e12f76f27540f491e81b60e9142e4e1d3a614d295eabf71747b59b"
+  },
+  {
+    "file": "configs/norman_additive.json",
+    "sha256": "48d61a8739805fe536c602c93b1a3efb66d82c26736ab3136b6d6be9ea32a716"
+  },
+  {
+    "file": "configs/norman_holdout.json",
+    "sha256": "c6d0aff918a991d694149a393a82904b52fc7b05b8f5a1aa89abecacbc2b7c13"
+  },
+  {
+    "file": "configs/rpe1.json",
+    "sha256": "029fca02cf315cdb9f17bb67c2b24b3541f4625e84743a1d04e96a2722192276"
+  },
+  {
+    "file": "DATA_SOURCES.md",
+    "sha256": "8a125fa3f11eec8a26525ce14b10333209e5af69aeaa240e72cc525acdf00a7f"
+  },
+  {
+    "file": "README.md",
+    "sha256": "7eb74638402dbc8480b6f1f3607be28b8c9cc7adf813d5b03768d17955ea92db"
+  },
+  {
+    "file": "requirements.txt",
+    "sha256": "f7c31388c1ac6f49b38b6e8ed3c7307c02c1e6ee5e0649cf0e2dbee5118c813a"
+  }
+]

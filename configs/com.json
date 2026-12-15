@@ -1,0 +1,40 @@
+{
+  "model": "CellKAFC",
+  "protocol": "com",
+  "parameters": {
+    "flow_steps": 6000,
+    "priors": [
+      "ChemBERTa",
+      "Morgan",
+      "V1_BiRD_biological"
+    ],
+    "background_dim": 24,
+    "effect_dim": 40,
+    "ode_steps": 36,
+    "mean_max_weight": 3,
+    "mean_warmup_steps": 250,
+    "pair_steps": 250,
+    "router_initial_slots": [
+      0.5714285714285714,
+      0.22857142857142856,
+      0.2
+    ],
+    "active_prior_mask": [
+      true,
+      true,
+      true
+    ],
+    "bird_gate_initial": 0.15,
+    "bird_gate_maximum": 0.3,
+    "pair_profile": "p11",
+    "flow_hidden_dim": 512,
+    "flow_depth": 6,
+    "condition_dim": 256,
+    "time_dim": 64,
+    "batch_size": 256,
+    "learning_rate": 0.0002,
+    "weight_decay": 1e-05,
+    "mmd_weight": 0.02,
+    "pair_rank": 8
+  }
+}
