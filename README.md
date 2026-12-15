@@ -1,16 +1,16 @@
 # CellKAFC
 
-**Biological-Prior-Guided Conditional Flow Matching for Single-Cell Perturbation Prediction**
+Biological-Prior-Guided Conditional Flow Matching for Single-Cell Perturbation Prediction
 
 CellKAFC predicts single-cell gene-expression responses to unseen genetic and chemical interventions. Perturbation screens measure control and treated cell populations separately, leaving no cell-level correspondence. The model uses information about each intervention to transport control cells into a predicted treated population.
 
 ## Overview
 
-CellKAFC combines biological-prior fusion, conditional flow matching in a PCA–ICA effect space, and residual mean correction in gene-expression space. For genetic interventions, the available priors are scGPT gene embeddings, coexpression-graph features, and ESM2 protein embeddings. For drugs, ChemBERTa and Morgan features describe molecular structure, while drug-target and external response features form a biological branch. A learned router combines the available sources for each intervention.
+CellKAFC combines biological priors, conditional flow matching, and residual mean correction. It uses scGPT, coexpression-graph, and ESM2 features for genetic interventions, and molecular-structure, drug-target, and external response features for drugs. Source-specific adapters and a learned router combine the features available for each intervention.
 
-The flow updates effect coordinates while retaining a separate representation of each control cell's background state. A fixed decoder maps the effect displacement back to expression space. For two-component interventions, a symmetric pair term models interactions. Finally, a similarity-weighted correction uses residuals from training conditions to adjust the predicted population mean.
+The model separates each control cell's background from its perturbation effect in a PCA–ICA representation. A conditional flow updates the effect coordinates, and a decoder maps that change back to gene expression. A pair term handles two-component interventions. Finally, a similarity-weighted correction uses residuals from training conditions to adjust the predicted population mean.
 
-The accompanying manuscript evaluates Norman Additive, Norman Holdout, Replogle RPE1, and ComboSciPlex (COM). This package contains the CellKAFC model components, training objectives, prediction functions, and the adopted parameter settings for these four protocols. It contains no expression datasets, frozen prior tables, trained checkpoints, experiment logs, test code, parameter-search scripts, or comparison-model implementations.
+The accompanying manuscript evaluates Norman Additive, Norman Holdout, Replogle RPE1, and ComboSciPlex (COM). This repository provides the core CellKAFC model, training and prediction functions, and final settings for these protocols. It does not include expression datasets, frozen prior features, trained checkpoints, or scripts that reproduce the manuscript tables directly.
 
 ## Model architecture
 
@@ -18,13 +18,18 @@ The accompanying manuscript evaluates Norman Additive, Norman Holdout, Replogle 
 
 ## Installation
 
-The source environment on server 170 used Linux, Python 3.11.13, and CUDA-enabled PyTorch 2.7.1. Install a PyTorch build suitable for your CUDA driver, then install the remaining dependencies:
+```bash
+git clone https://github.com/zhyzhy12512/CellKAFC.git
+cd CellKAFC
+```
+
+The code was developed on Linux with Python 3.11.13 and PyTorch 2.7.1. Install a PyTorch build suitable for your CUDA driver, then install the remaining dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Run Python from the repository root, or add this directory to `PYTHONPATH`, so that `import cellkafc` resolves to the local package.
+Run Python from the repository root so that `import cellkafc` resolves to the local package.
 
 ## Data and prior features
 
@@ -36,11 +41,11 @@ No expression dataset is included. The public download locations are:
 | RPE1 | [Replogle RPE1 h5ad, scPerturb Zenodo](https://zenodo.org/records/10044268) |
 | ComboSciPlex (COM) | [Processed ComboSciPlex h5ad](https://drive.google.com/uc?export=download&id=1RRV0_qYKGTvD3oCklKfoZQFYqKJy4l6t) |
 
-See [DATA_SOURCES.md](DATA_SOURCES.md) for filenames and source notes. The models require vocabulary-aligned, frozen prior feature tables. These tables, the train-only selected gene panels, and the ICA/optimal-transport assets from the formal runs are not part of this archive.
+See [DATA_SOURCES.md](DATA_SOURCES.md) for filenames and source notes. Downloaded expression files alone are not model inputs: training also requires aligned prior feature tables, train-only selected gene panels, and fitted PCA–ICA and optimal-transport assets. These derived assets are not included here.
 
 ## Training
 
-The `configs/` directory records the adopted settings. Norman Additive uses scGPT and ESM2; Norman Holdout uses scGPT, coexpression graph, and ESM2; RPE1 uses coexpression graph and ESM2; COM uses ChemBERTa, Morgan, and the biological branch. The configuration files contain final parameter values without the historical search runs.
+The `configs/` directory contains the final settings for each protocol. Norman Additive uses scGPT and ESM2; Norman Holdout uses scGPT, coexpression graph, and ESM2; RPE1 uses coexpression graph and ESM2; COM uses ChemBERTa, Morgan, and the biological branch.
 
 | Configuration | Flow steps | Background / effect dimensions | ODE steps | Pair steps |
 | --- | ---: | ---: | ---: | ---: |
@@ -49,12 +54,10 @@ The `configs/` directory records the adopted settings. Norman Additive uses scGP
 | `rpe1.json` | 500 | 64 / 64 | 24 | 0 |
 | `com.json` | 6,000 | 24 / 40 | 36 | 250 |
 
-Training uses `ControlOTSampler` to draw a training-condition target cell and a control source cell, `fit_flow` to learn the conditional transport, and `GeneratedMeanLoss` to constrain the decoded population mean. `fit_pair_head` trains the additional pair term where two-component interventions are present. `fit_reference_krr` fits residual mean correction from training-condition predictions and observed means; its internal leave-one-out calibration is part of the correction procedure.
+Training uses `ControlOTSampler` to draw control and target cells from the training populations, `fit_flow` to learn the conditional transport, and `GeneratedMeanLoss` to constrain the decoded mean. `fit_pair_head` trains the pair term for two-component interventions, and `fit_reference_krr` fits the final residual correction.
 
-These APIs expect preprocessed training arrays, a fitted PCA–ICA decomposition, a control-to-target coupling, and frozen prior tables. The archive does not include the asset-building pipeline or a command that recreates the manuscript tables directly from downloaded expression files. It also omits dataset-specific loader variants that were not part of the adopted training path.
+These functions expect preprocessed arrays and fitted prior and decomposition assets. This core source package does not provide an end-to-end command that starts from the public dataset downloads.
 
 ## Prediction
 
-`predict_expression` transports a control cell's effect coordinates and decodes the displacement into gene-expression space. The pair head contributes only for two-component interventions. `predict_reference` then produces a condition-level residual offset; adding that offset to every predicted cell changes the population mean while preserving differences between cells.
-
-The gene-prior input slot contains ESM2 features; unused relation channels are masked. Internal ESM2 parameter names were clarified in this source export, so checkpoints saved with the earlier field names need key remapping before loading. Authors should choose a software license before public release.
+`predict_expression` transports control-cell effect coordinates and decodes the change into gene-expression space. For two-component interventions, the pair head adds an interaction term. `predict_reference` supplies a condition-level residual offset, which changes the predicted mean while preserving differences between cells. Prediction requires a fitted model and the same aligned feature and decomposition assets used during training.
