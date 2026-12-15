@@ -14,6 +14,10 @@ The accompanying manuscript evaluates Norman Additive, Norman Holdout, Replogle 
 
 ## Model architecture
 
+![CellKAFC model overview](figures/CellKAFC_model_overview.png)
+
+The diagram above is the model overview used as Figure 1 in the manuscript. A [PDF version](figures/CellKAFC_model_overview.pdf) is also available for viewing and download.
+
 ```text
 intervention priors -> source adapters and router -> condition representation
 control expression -> PCA/ICA -> background and effect coordinates
