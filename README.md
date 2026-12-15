@@ -45,19 +45,10 @@ See [DATA_SOURCES.md](DATA_SOURCES.md) for filenames and source notes. Downloade
 
 ## Training
 
-The `configs/` directory contains the final settings for each protocol. Norman Additive uses scGPT and ESM2; Norman Holdout uses scGPT, coexpression graph, and ESM2; RPE1 uses coexpression graph and ESM2; COM uses ChemBERTa, Morgan, and the biological branch.
+Select the relevant protocol settings from `configs/`. Prepare training-only control and perturbed expression arrays, aligned prior features, a fitted PCA–ICA decomposition, and a control-to-target coupling. Use `ControlOTSampler` and `fit_flow` to train the conditional flow. For two-component interventions, train the pair head with `fit_pair_head`. Finally, fit the residual correction on training-condition predictions with `fit_reference_krr`.
 
-| Configuration | Flow steps | Background / effect dimensions | ODE steps | Pair steps |
-| --- | ---: | ---: | ---: | ---: |
-| `norman_additive.json` | 5,000 | 64 / 64 | 24 | 500 |
-| `norman_holdout.json` | 5,000 | 64 / 64 | 24 | 500 |
-| `rpe1.json` | 500 | 64 / 64 | 24 | 0 |
-| `com.json` | 6,000 | 24 / 40 | 36 | 250 |
-
-Training uses `ControlOTSampler` to draw control and target cells from the training populations, `fit_flow` to learn the conditional transport, and `GeneratedMeanLoss` to constrain the decoded mean. `fit_pair_head` trains the pair term for two-component interventions, and `fit_reference_krr` fits the final residual correction.
-
-These functions expect preprocessed arrays and fitted prior and decomposition assets. This core source package does not provide an end-to-end command that starts from the public dataset downloads.
+These are Python APIs; this repository does not include a command that trains directly from the downloaded datasets.
 
 ## Prediction
 
-`predict_expression` transports control-cell effect coordinates and decodes the change into gene-expression space. For two-component interventions, the pair head adds an interaction term. `predict_reference` supplies a condition-level residual offset, which changes the predicted mean while preserving differences between cells. Prediction requires a fitted model and the same aligned feature and decomposition assets used during training.
+Use `predict_expression` with a fitted model, preprocessed control cells, intervention features, and the fitted decoder to obtain cell-level expression predictions. Add the fitted pair-head output for two-component interventions. `predict_reference` supplies a shared residual offset for the condition; adding it to all predicted cells adjusts their mean while preserving cell-to-cell differences. Use the same gene order and fitted assets as in training.
