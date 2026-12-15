@@ -16,17 +16,6 @@ The accompanying manuscript evaluates Norman Additive, Norman Holdout, Replogle 
 
 ![CellKAFC model overview](figures/CellKAFC_model_overview.png)
 
-The diagram above is the model overview used as Figure 1 in the manuscript. A [PDF version](figures/CellKAFC_model_overview.pdf) is also available for viewing and download.
-
-```text
-intervention priors -> source adapters and router -> condition representation
-control expression -> PCA/ICA -> background and effect coordinates
-effect coordinates + condition -> conditional flow -> decoded expression change
-decoded prediction + pair term + training-residual offset -> predicted cells
-```
-
-The main implementation is in `cellkafc/model.py`, `gene_priors.py`, `gene_model.py`, and `drug_priors.py`. `decomposition.py` handles the effect-space projection; `control_transport.py` contains the control-start flow objective and prediction function; `pair.py` and `pair_training.py` implement the two-component term; and `residual_mean.py` fits and applies the final mean correction.
-
 ## Installation
 
 The source environment on server 170 used Linux, Python 3.11.13, and CUDA-enabled PyTorch 2.7.1. Install a PyTorch build suitable for your CUDA driver, then install the remaining dependencies:
