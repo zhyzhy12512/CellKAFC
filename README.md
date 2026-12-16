@@ -43,16 +43,6 @@ No expression dataset is included. The public download locations are:
 
 See [DATA_SOURCES.md](DATA_SOURCES.md) for filenames and source notes. Downloaded expression files alone are not model inputs: training also requires aligned prior feature tables, train-only selected gene panels, and fitted PCA–ICA and optimal-transport assets. These derived assets are not included here. The `cp_cfm` package supplies compatibility class names for loading the saved decomposition; it does not contain another model.
 
-The commands below start from prepared assets rather than raw downloads. The required files are:
-
-| Protocol | Prepared asset layout |
-| --- | --- |
-| Norman Additive / Holdout | `train_data.joblib`, `decomposition.joblib`, `base_config.json`, `train_scores.npy`, `control_scores.npy`, `control_given_target_cdf.npy`, `coexpr_native.pt`, `coexpression_neighborhoods.pt`, plus an ESM2 embedding cache |
-| RPE1 | Under `--assets-root`: `shared/train_data.joblib`, `shared/rpe1_graph_primary_trainonly.pt`, `three_prior/seedN/run_config.json`, `three_prior/seedN/coexpression_neighborhoods.pt`, plus an ESM2 embedding cache. Under `--latent-root`: `seeds/seedN/latent/decomposition.joblib`, `train_scores.npy`, `control_scores.npy`, and `control_given_target_cdf.npy` |
-| COM | `shared/train_data.joblib`, `seeds/seedN/latent/`, `chemical_assets/com_priors.pt`, `assets/target_scgpt.pt`, and `assets/subject_bird_lincs_response512.pt` |
-
-For Norman and RPE1, use `--esm2-cache /path/to/cache.npz` if the cache path recorded in `base_config.json` or `run_config.json` is not valid on your machine. Each protocol needs its own prepared training split and fitted assets.
-
 ## Training
 
 Train Norman Additive or Holdout from its prepared fold directory:
