@@ -9,7 +9,7 @@
   },
   {
     "file": "README.md",
-    "sha256": "9f780a7520a0a9876f9d4999ec4a6eeec9c377c3b6ef85ed63609ea0960d6010"
+    "sha256": "42cdfecdf158a484fbdc76523add14594ccd1529179a17d22f029316dd6abe5d"
   },
   {
     "file": "cellkafc/__init__.py",
@@ -40,6 +40,10 @@
     "sha256": "a980c914dfee3d49303b22baf8785631ec68e2c7825473b43f46ee6b9d96b3b5"
   },
   {
+    "file": "cellkafc/gene_cli.py",
+    "sha256": "cb27a1ae1e79a6eaa1fae5f562c1b55d7e1143071ad8c456a23b42846afcaf4b"
+  },
+  {
     "file": "cellkafc/gene_model.py",
     "sha256": "fb14a99c5996419f45cbe38406bd0e82786ec6c8d0af27f11814e68d6d5ed8ba"
   },
@@ -56,6 +60,10 @@
     "sha256": "5dda9f168de9793c543778554c267f159ec002095e44e1e1e5ed575300ade997"
   },
   {
+    "file": "cellkafc/norman_runtime.py",
+    "sha256": "7111efd412e34b14d0068a5ba8e0a870e430da116ad554804a99a6cb339e3a6b"
+  },
+  {
     "file": "cellkafc/pair.py",
     "sha256": "e36eacc073e1226bb1790060a5d781af63073fbb0b8840357dc59d75e7a7b633"
   },
@@ -70,6 +78,10 @@
   {
     "file": "cellkafc/residual_mean.py",
     "sha256": "bb03a12467c91eef842b19ee42b5727064b113087c5f4a2b3316a220b3325b9a"
+  },
+  {
+    "file": "cellkafc/rpe1_runtime.py",
+    "sha256": "f719fc1e6db86ab4ef1e8f7fc95e54167813c8c36ea2ac164b2b21b4f4282118"
   },
   {
     "file": "configs/com.json",
@@ -109,6 +121,6 @@
   },
   {
     "file": "requirements.txt",
-    "sha256": "fbbfd1d029c9296367c7fc2bd1c5b5060cc0da101c48d46924439346fc312d15"
+    "sha256": "fad42796ebaeec62f6c91507443e6e3923666b03f7587aa95c1806b431f8137a"
   }
 ]
